@@ -1,44 +1,44 @@
 # Solana Price Alert — n8n
 
-Avvisa su Telegram quando il prezzo di un token SPL rompe una soglia — prezzo via API pubblica
-Jupiter, nessuna chiave richiesta, nessun database esterno. Avvisa una sola volta al cambio di
-stato (non oltre → oltre soglia), non ripete a ogni giro finché il prezzo resta oltre: niente
-cooldown da configurare.
+Alerts you on Telegram when an SPL token's price crosses a threshold — price via the public
+Jupiter API, no API key required, no external database. Alerts only once on the state change
+(not-past → past threshold), doesn't repeat on every run while the price stays past it: no
+cooldown to configure.
 
-## Perché
+## Why
 
-Vuoi sapere quando un token SPL che segui rompe un prezzo (entrata, uscita, liquidazione) senza
-tenere un chart aperto tutto il giorno.
+You want to know when an SPL token you're following crosses a price (entry, exit, liquidation)
+without keeping a chart open all day.
 
-## Setup (5 minuti)
+## Setup (5 minutes)
 
-1. Importa `solana-price-alert.json` in n8n (Workflows → Import from File).
-2. Variabile d'ambiente `TOKEN_MINT` = l'indirizzo mint SPL del token da sorvegliare.
-3. Variabile d'ambiente `SOGLIA_PREZZO` = il prezzo in USD che fa scattare l'avviso.
-4. Variabile d'ambiente `DIREZIONE` = `sopra` (default) o `sotto`.
-5. Crea un bot Telegram (parla con [@BotFather](https://t.me/BotFather), `/newbot`, copia il
-   token) e collega la credenziale `telegramApi` nel nodo **"Avvisa su Telegram"**. Per Discord:
-   sostituisci quel nodo con un HTTP Request POST a un webhook Discord.
-6. Metti il tuo `chat_id` Telegram nella variabile d'ambiente `TELEGRAM_CHAT_ID`.
-7. Attiva il workflow.
+1. Import `solana-price-alert.json` into n8n (Workflows → Import from File).
+2. Environment variable `TOKEN_MINT` = the SPL mint address of the token to watch.
+3. Environment variable `PRICE_THRESHOLD` = the price in USD that triggers the alert.
+4. Environment variable `DIRECTION` = `above` (default) or `below`.
+5. Create a Telegram bot (talk to [@BotFather](https://t.me/BotFather), `/newbot`, copy the
+   token) and connect the `telegramApi` credential in the **"Alert on Telegram"** node. For
+   Discord: replace that node with an HTTP Request POST to a Discord webhook.
+6. Put your Telegram `chat_id` in the `TELEGRAM_CHAT_ID` environment variable.
+7. Activate the workflow.
 
-Lo stato (oltre soglia o no) resta nella memoria interna del workflow
-(`$getWorkflowStaticData`), quindi sopravvive ai riavvii di n8n senza bisogno di un database.
+State (past threshold or not) lives in the workflow's internal storage
+(`$getWorkflowStaticData`), so it survives n8n restarts with no database needed.
 
-## Altre automazioni pronte (a pagamento, stesso principio: importa e usa)
+## More ready-to-use automations (paid, same principle: import and go)
 
-Se questa ti è utile, altri pacchetti n8n testati — non demo, pacchetti che uso e vendo così
-come sono — sono qui, $14.99 l'uno o $39.99 in bundle da 5, pagamento USDC, consegna automatica:
+If this was useful, other tested n8n packages — not demos, packages I actually use and sell as
+they are — are here, $14.99 each or $39.99 for a bundle of 5, USDC payment, automatic delivery:
 
-- **Solana Token Price Alert (Pro)** — doppia soglia (sopra E sotto insieme) e cooldown
-  configurabile invece di un solo cambio di stato.
-- **Solana Wallet Watcher** — avvisa quando un wallet muove SPL token sopra soglia.
-- **Website Change Watcher** — sorveglia una pagina e avvisa solo quando cambia davvero.
-- **Lead Capture Sicuro** — form di contatto senza servizi terzi, con verifica anti-spam.
-- **RSS Keyword Alert** — ti avvisa solo per gli articoli che contengono le parole chiave scelte.
+- **Solana Token Price Alert (Pro)** — dual threshold (above AND below together) and
+  configurable cooldown instead of a single state change.
+- **Solana Wallet Watcher** — alerts when a wallet moves SPL tokens above a threshold.
+- **Website Change Watcher** — watches a page and alerts only when it actually changes.
+- **Secure Lead Capture** — contact form with no third-party services, with anti-spam checks.
+- **RSS Keyword Alert** — alerts you only for articles matching the keywords you choose.
 
 👉 **https://deusacc.github.io/store/?src=github-readme-solana-price-alert**
 
-## Licenza
+## License
 
-MIT — usalo, modificalo, ridistribuiscilo come vuoi.
+MIT — use it, modify it, redistribute it however you like.
